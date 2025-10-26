@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediClaim Pro - Healthcare Claims Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .tagline {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tab-link {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #333;
+            display: inline-block;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .detail-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-icon">M+</div>
+        <div>
+            <h1>MediClaim Pro</h1>
+            <div class="tagline">Healthcare Claims Management System</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="dashboard" class="card">
+            <h2 style="margin-bottom: 20px; color: #333;">Welcome to MediClaim Pro</h2>
+            <p style="color: #666; margin-bottom: 20px;">Manage your healthcare claims efficiently and securely.</p>
+            
+            <div class="tabs">
+                <span class="tab-link" id="submitClaimTab" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">Submit New Claim</span>
+                <span class="tab-link" id="checkStatusTab">Check Claim Status</span>
+            </div>
+
+            <!-- Submit Claim Section -->
+            <div id="submitClaimSection">
+                <h3 style="margin-bottom: 20px; color: #333;">Submit New Claim</h3>
+                
+                <div id="successMessage" class="success-box" style="display: block;">
+                    Claim submitted successfully! Your claim ID is: <strong id="generatedClaimId">CLM-9876</strong>
+                </div>
+
+                <form id="claimForm">
+                    <div class="form-group">
+                        <label for="patientId">Patient ID</label>
+                        <input type="text" id="patientId" placeholder="e.g., PAT-12345" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="claimType">Claim Type</label>
+                        <select id="claimType">
+                            <option value="">Select claim type</option>
+                            <option value="Outpatient">Outpatient</option>
+                            <option value="Inpatient">Inpatient</option>
+                            <option value="Emergency">Emergency</option>
+                            <option value="Prescription">Prescription</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="claimAmount">Claim Amount ($)</label>
+                        <input type="number" id="claimAmount" step="0.01" placeholder="e.g., 1500.00" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="serviceDate">Service Date</label>
+                        <input type="date" id="serviceDate" value="">
+                    </div>
+                    
+                    <button type="button" id="submitClaim">Submit Claim</button>
+                </form>
+            </div>
+
+            <!-- Check Status Section -->
+            <div id="checkStatusSection" style="display: block; margin-top: 40px;">
+                <h3 style="margin-bottom: 20px; color: #333;">Check Claim Status</h3>
+                
+                <div class="form-group">
+                    <label for="searchClaimId">Enter Claim ID</label>
+                    <input type="text" id="searchClaimId" placeholder="e.g., CLM-001" value="">
+                </div>
+                <button type="button" id="searchBtn">Search Claim</button>
+
+                <div id="claimDetails" class="detail-box" style="display: block;">
+                    <h4 style="margin-bottom: 15px; color: #333;">Claim Details</h4>
+                    <div class="detail-row">
+                        <span style="font-weight: 600; color: #666;">Claim ID:</span>
+                        <span id="displayClaimId">CLM-001</span>
+                    </div>
+                    <div class="detail-row">
+                        <span style="font-weight: 600; color: #666;">Patient ID:</span>
+                        <span id="displayPatientId">PAT-12345</span>
+                    </div>
+                    <div class="detail-row">
+                        <span style="font-weight: 600; color: #666;">Claim Type:</span>
+                        <span id="displayClaimType">Outpatient</span>
+                    </div>
+                    <div class="detail-row">
+                        <span style="font-weight: 600; color: #666;">Amount:</span>
+                        <span id="displayAmount">$1,500.00</span>
+                    </div>
+                    <div class="detail-row">
+                        <span style="font-weight: 600; color: #666;">Status:</span>
+                        <span id="claimStatus" style="color: #f59e0b; font-weight: bold;">Pending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

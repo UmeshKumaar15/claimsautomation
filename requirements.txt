@@ -1,0 +1,8 @@
+# Python dependencies for Robot Framework testing
+robotframework==7.0
+robotframework-seleniumlibrary==6.2.0
+robotframework-requests==0.9.6
+robotframework-databaselibrary==1.4.4
+robotframework-datadriver==1.11.0
+PyMySQL==1.1.0
+webdriver-manager==4.0.1

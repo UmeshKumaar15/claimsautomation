@@ -1,0 +1,6 @@
+ClaimID,PatientID,ClaimType,ClaimAmount,ServiceDate,Status
+CLM-001,PAT-12345,Outpatient,1500.00,2024-10-01,Pending
+CLM-002,PAT-67890,Prescription,250.50,2024-10-05,Approved
+CLM-003,PAT-11223,Inpatient,8500.00,2024-10-10,Pending
+CLM-004,PAT-44556,Emergency,3200.75,2024-10-12,Approved
+CLM-005,PAT-78901,Outpatient,450.00,2024-10-15,Rejected
